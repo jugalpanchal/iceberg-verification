@@ -41,7 +41,13 @@ transport, storage encoding and error details to the implementation.
 
 `cases.json` is hand-authored from the pinned REST OpenAPI clauses cited in
 each case. The masking example comes from the specification. The Unicode input
-includes ASCII and non-ASCII digits, a supplementary character, a combining
-mark, and punctuation. The mask applies to each code point, including the
-combining mark. The rejection case uses a non-null input on a required field to
-isolate the restriction error.
+for `mask-alphanum` includes ASCII and non-ASCII digits, a supplementary
+character, a combining mark, and punctuation. The mask applies to each code
+point, including the combining mark. The rejection case uses a non-null input
+on a required field to isolate the restriction error.
+
+The `show-first-4` and `show-last-4` cases cover strings below and at the
+four-code-point limit. In the longer input, a supplementary character is the
+fourth code point from each end. Each action preserves that boundary
+character intact and masks the supplementary character in the redacted portion
+with a single `x`.
