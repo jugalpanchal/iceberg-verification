@@ -46,6 +46,42 @@
       },
       "clause": "a reader that receives one must fail the query.",
       "spec_ref": "https://github.com/apache/iceberg/blob/6dec25e430b33a8b4f623b14940110d459581826/open-api/rest-catalog-open-api.yaml#L4031-L4032"
+    },
+    {
+      "id": "show-first-4-short-string",
+      "valid": true,
+      "input": {
+        "field": { "id": 1, "name": "value", "required": false, "type": "string" },
+        "read-restrictions": { "required-column-projections": [{ "field-id": 1, "action": "show-first-4" }] },
+        "value": "A1-"
+      },
+      "decoded": { "type": "string", "value": "A1-" },
+      "clause": "Values with 4 or fewer Unicode code points are returned unchanged.",
+      "spec_ref": "https://github.com/apache/iceberg/blob/6dec25e430b33a8b4f623b14940110d459581826/open-api/rest-catalog-open-api.yaml#L4044"
+    },
+    {
+      "id": "show-first-4-four-code-points",
+      "valid": true,
+      "input": {
+        "field": { "id": 1, "name": "value", "required": false, "type": "string" },
+        "read-restrictions": { "required-column-projections": [{ "field-id": 1, "action": "show-first-4" }] },
+        "value": "A😀9é"
+      },
+      "decoded": { "type": "string", "value": "A😀9é" },
+      "clause": "Values with 4 or fewer Unicode code points are returned unchanged.",
+      "spec_ref": "https://github.com/apache/iceberg/blob/6dec25e430b33a8b4f623b14940110d459581826/open-api/rest-catalog-open-api.yaml#L4044"
+    },
+    {
+      "id": "show-first-4-unicode-boundary",
+      "valid": true,
+      "input": {
+        "field": { "id": 1, "name": "value", "required": false, "type": "string" },
+        "read-restrictions": { "required-column-projections": [{ "field-id": 1, "action": "show-first-4" }] },
+        "value": "A0-😀é🚀@9Z"
+      },
+      "decoded": { "type": "string", "value": "A0-😀xx@nx" },
+      "clause": "Preserves the first 4 Unicode code points",
+      "spec_ref": "https://github.com/apache/iceberg/blob/6dec25e430b33a8b4f623b14940110d459581826/open-api/rest-catalog-open-api.yaml#L4042-L4043"
     }
   ]
 }
